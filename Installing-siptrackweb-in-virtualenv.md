@@ -57,7 +57,7 @@ Enable supervisor service in OS.
 Configure gunicorn in supervisor. Create the file ``/etc/supervisor.d/gunicorn.ini``. 
 
     [program:gunicorn]
-    command=gunicorn stweb.wsgi --workers 3 --log-level DEBUG --bind :8080
+    command=/var/venv/siptrack/bin/gunicorn stweb.wsgi --workers 3 --log-level DEBUG --bind :8080
     directory=/var/www/siptrackweb/stweb
     pythonpath=/var/venv/siptrack/lib/python2.7/site-packages
     user=siptrack
