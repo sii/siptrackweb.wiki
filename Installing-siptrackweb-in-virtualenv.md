@@ -10,7 +10,7 @@ This guide assumes you have a user called siptrack, and a group called virtualen
 
 Join yourself to virtualenv for ease of administration. 
 
-Enter virtualenv.
+Enter virtualenv for the rest of the installation. 
 
     . /var/venv/siptrack/bin/activate
 
@@ -174,6 +174,8 @@ Here is a sample nginx configuration.
         }
       }
     }
+
+Restart nginx and browse to the domain you configured for siptrack, login with the user you set as superuser earlier. 
 
 ### SELinux
 
