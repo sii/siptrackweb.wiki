@@ -44,7 +44,7 @@ Here is an example systemd unit for siptrackd.
     
     [Service]
     Type=simple
-    User=stemid
+    User=siptrack
     Group=virtualenv
     EnvironmentFile=/etc/sysconfig/siptrackd
     ExecStart=/bin/bash -c "source $VENVDIR/bin/activate; $VENVDIR/bin/siptrackd --debug-logging -l - -b stsqlite -s /tmp/st.db --searcher=whoosh --searcher-args=/tmp/st-whoosh"
@@ -72,7 +72,46 @@ Enable and start in systemd.
 
 Open the file /var/www/siptrackweb/stweb/stweb/settings.py and edit the following values. 
 
+    SIPTRACK_SERVER = 'localhost'
+    SIPTRACK_USE_SSL = False
+    ADMINS = (
+        'stefan.midjich@cygate.se'
+    )
+    DATABASE_ENGINE = 'sqlite3'
+    DATABASE_NAME = 'siptrackweb'
+    TIME_ZONE = 'Europe/Copenhagen'
+    
+    # Application definition
+    
+    INSTALLED_APPS = (
+        'django.contrib.admin',
+        'django.contrib.auth',
+        'django.contrib.contenttypes',
+        'django.contrib.sessions',
+        'django.contrib.messages',
+        'django.contrib.staticfiles',
+        'siptrackweb',
+    )
 
+Also remove the line about CSRF middleware from MIDDLEWARE_CLASSES. 
+
+    MIDDLEWARE_CLASSES = (
+    ...
+        #'django.middleware.csrf.CsrfViewMiddleware',
+    ...
+    )
+
+Then edit urls.py in the same directory and add the following line. 
+
+    urlpatterns = patterns('',
+        url(r'^admin/', include(admin.site.urls)),
+        url(r'', include('siptrackweb.urls')),
+    )
+
+Now generate the database and an admin user. 
+
+    cd /var/www/siptrackweb/stweb
+    python manage.py syncdb
 
 ## Install supervisord and gunicorn
 
