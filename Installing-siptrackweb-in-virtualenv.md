@@ -153,6 +153,10 @@ Start gunicorn.
 
 ## Configure nginx
 
+Copy static files into /var/www.
+
+    sudo cp -r TODO tomorrow
+
 Here is a sample nginx configuration. 
 
     server {
