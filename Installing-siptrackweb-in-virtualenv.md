@@ -164,7 +164,7 @@ Start gunicorn.
 
 Copy static files into /var/www.
 
-    sudo cp -r TODO tomorrow
+    sudo cp -r /var/venv/siptrack/lib/python2.7/site-packages/siptrackweb/static /var/www/siptrackweb/
 
 Here is a sample nginx configuration. 
 
@@ -178,6 +178,10 @@ Here is a sample nginx configuration.
         proxy_set_header Host $http_host;
         proxy_redirect off;
     
+        location /static/ {
+          alias /var/www/siptrackweb/static;
+        }
+
         # if using ssl set this
         # proxy_set_header X-Forwarded-Proto https;
     
