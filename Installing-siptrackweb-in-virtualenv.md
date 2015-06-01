@@ -118,6 +118,9 @@ Now generate the database and an admin user.
 
     cd /var/www/siptrackweb/stweb
     python manage.py syncdb
+    sudo chown -R siptrack:siptrack /var/www/siptrackweb
+
+You might have to reset permissions after that. 
 
 ## Install supervisord and gunicorn
 
