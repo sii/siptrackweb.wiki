@@ -13,7 +13,7 @@ It is assumed you have a user called siptrack, and a group called virtualenv.
     sudo virtualenv /var/venv/siptrack
     sudo chown -R siptrack:virtualenv /var/venv/siptrack
 
-Join yourself to virtualenv for ease of administration. 
+Join yourself to virtualenv and siptrack group for ease of administration. 
 
 Enter virtualenv for the rest of the installation. 
 
