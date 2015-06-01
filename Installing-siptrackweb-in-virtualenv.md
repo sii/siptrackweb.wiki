@@ -131,8 +131,8 @@ Install gunicorn in virtualenv.
 
 Enable and start supervisor service in OS. 
 
-    sudo systemctl enable supervisor
-    sudo systemctl start supervisor
+    sudo systemctl enable supervisord
+    sudo systemctl start supervisord
 
 ## Configure gunicorn in supervisor
 
