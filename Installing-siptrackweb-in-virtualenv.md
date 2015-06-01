@@ -1,6 +1,11 @@
 # How to install siptrackd in virtualenv
 
-This guide assumes you have a user called siptrack, and a group called virtualenv. This guide is confirmed on Fedora 22 and CentOS 7. 
+This guide is confirmed on Fedora 22 and CentOS 7. 
+
+It is assumed you have a user called siptrack, and a group called virtualenv. 
+
+    sudo groupadd virtualenv
+    sudo useradd -r -G virtualenv siptrack
 
 ## Setup virtualenv
 
