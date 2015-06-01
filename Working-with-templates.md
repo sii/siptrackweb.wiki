@@ -16,10 +16,18 @@ For example you can make sure each server created with the *Linux server* templa
 
 [[http://i.imgur.com/oNi4GbV.png|width=700px]]
 
+# Add device summary information
+
 Adding regular attributes you can mark them as important to display them in the device summary. 
 
 [[http://i.imgur.com/UFXICR8.png|width=700px]]
 
+# Apply templates
+
 Then when a device is created these rules will all be applied from top to bottom. 
 
 [[http://i.imgur.com/TgTYHSU.png|width=700px]]
+
+Attribute rules might require input at device creation. 
+
+[[http://i.imgur.com/MdUSZVy.png|width=700px]]
