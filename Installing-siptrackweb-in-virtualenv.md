@@ -23,7 +23,7 @@ Enter virtualenv for the rest of the installation.
 
 Install dependencies in virtualenv.
 
-    pip install textile Twisted pyOpenSSL python-ldap Django gunicorn
+    pip install textile Twisted pyOpenSSL python-ldap Django gunicorn Whoosh
 
 ## Install siptrackd and siptrackweb
 
