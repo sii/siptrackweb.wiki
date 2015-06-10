@@ -201,3 +201,12 @@ Restart nginx and browse to the domain you configured for siptrack, login with t
 Enable httpd service to connect to the backend. 
 
     sudo setsebool -P httpd_can_network_connect=on
+
+### Reinstall
+
+Note on reinstalling, if you get weird permission errors that you can't explain it might be good to just start over. Shutdown all services and delete all dirs. 
+
+    sudo systemctl stop nginx && sudo systemctl stop supervisord && sudo systemctl stop siptrackd
+    sudo rm -rf siptrackweb siptrackd /var/www/siptrackweb /var/venv
+
+And do the guide over again but skipping the user and group creation. 
