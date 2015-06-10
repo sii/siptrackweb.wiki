@@ -23,7 +23,7 @@ Enter virtualenv for the rest of the installation.
 
 Install dependencies in virtualenv.
 
-    pip install Twisted pyOpenSSL python-ldap
+    pip install Twisted pyOpenSSL python-ldap Django
 
 ## Install siptrackd and siptrackweb
 
