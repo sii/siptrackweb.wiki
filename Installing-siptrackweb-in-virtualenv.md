@@ -23,7 +23,7 @@ Enter virtualenv for the rest of the installation.
 
 Install dependencies in virtualenv.
 
-    pip install Twisted pyOpenSSL python-ldap Django
+    pip install Twisted pyOpenSSL python-ldap Django gunicorn
 
 ## Install siptrackd and siptrackweb
 
@@ -124,15 +124,11 @@ Now generate the database and an admin user.
 
 You might have to reset permissions after that. 
 
-## Install supervisord and gunicorn
+## Install supervisord and configure gunicorn
 
 Install supervisord using OS packages. 
 
     sudo yum install supervisor
-
-Install gunicorn in virtualenv. 
-
-    pip install gunicorn
 
 Enable and start supervisor service in OS. 
 
