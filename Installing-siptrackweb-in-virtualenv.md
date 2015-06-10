@@ -29,8 +29,9 @@ Install dependencies in virtualenv.
 
 Clone git repos.
 
-    git clone https://github.com/sii/siptrackd.git
-    git clone https://github.com/sii/siptrackweb.git
+    git clone https://github.com/sii/siptrackd.git # Background API daemon
+    git clone https://github.com/sii/siptrackweb.git # Web GUI
+    git clone https://github.com/sii/siptrack.git # Client tools and library
 
 Enter the cloned git repository and install. 
 
@@ -38,6 +39,9 @@ Enter the cloned git repository and install.
     python setup.py install
 
     cd siptrackweb
+    python setup.py install
+
+    cd siptrack
     python setup.py install
 
 ## Configure siptrackd
