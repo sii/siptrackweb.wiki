@@ -10,10 +10,12 @@ It is assumed you have a user called siptrack, and a group called virtualenv.
 ## Setup virtualenv
 
     sudo mkdir -p /var/venv
-    sudo virtualenv /var/venv/siptrack
-    sudo chown -R siptrack:virtualenv /var/venv/siptrack
+    sudo chgrp -R virtualenv /var/venv
+    sudo chmod -R 2775 /var/venv
 
-Join yourself to virtualenv and siptrack group for ease of administration. 
+Join yourself to virtualenv and siptrack group for ease of administration. Then you can even create the virtualenv without sudo. 
+
+    virtualenv /var/venv/siptrack
 
 Enter virtualenv for the rest of the installation. 
 
