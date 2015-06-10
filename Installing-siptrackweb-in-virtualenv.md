@@ -78,7 +78,7 @@ Enable and start in systemd.
 
     sudo mkdir /var/www/siptrackweb
     sudo chown -R siptrack:siptrack /var/www/siptrackweb
-    sudo chmod -R 0770 /var/www/siptrackweb
+    sudo chmod -R 0775 /var/www/siptrackweb
     cd /var/www/siptrackweb
     django-admin startproject stweb
 
