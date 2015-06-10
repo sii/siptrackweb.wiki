@@ -81,7 +81,7 @@ Open the file /var/www/siptrackweb/stweb/stweb/settings.py and edit the followin
     SIPTRACK_SERVER = 'localhost'
     SIPTRACK_USE_SSL = False
     ADMINS = (
-        'stefan.midjich@cygate.se'
+        'myadmin@domain.tld'
     )
     DATABASE_ENGINE = 'sqlite3'
     DATABASE_NAME = 'siptrackweb'
