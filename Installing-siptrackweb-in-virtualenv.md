@@ -46,7 +46,7 @@ Enter the cloned git repository and install.
 
 ## Configure siptrackd
 
-Here is an example systemd unit for siptrackd. 
+Here is an example systemd unit for siptrackd, change paths to correspond with your install. 
 
     [Unit]
     Description=Siptrackd - Inventory management backend server
