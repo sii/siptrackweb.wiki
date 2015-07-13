@@ -52,7 +52,7 @@ Enter the cloned git repository and install.
 
 ## Configure siptrackd
 
-Here is an example systemd unit for siptrackd, change paths to correspond with your install. 
+Here is an example systemd unit for siptrackd, change paths to correspond with your install. Set ConditionPathExists to wherever you installed siptrackd. 
 
     [Unit]
     Description=Siptrackd - Inventory management backend server
