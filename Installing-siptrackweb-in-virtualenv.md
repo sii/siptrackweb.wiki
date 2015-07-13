@@ -7,6 +7,12 @@ It is assumed you have a user called siptrack, and a group called virtualenv.
     sudo groupadd virtualenv
     sudo useradd -r -G virtualenv siptrack
 
+## Prepare system
+
+This differs on Debian, here are RHEL-based distros commands. 
+
+    sudo yum install openssl-devel gcc libffi-devel
+
 ## Setup virtualenv
 
     sudo mkdir -p /var/venv
