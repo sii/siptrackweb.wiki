@@ -1,6 +1,6 @@
 # Some examples of Siptrackweb actions
 
-Devides can have subdevices like ports or PDUs, which in turn can be connected to other devices like Switches. This goes as deep as you want it. 
+Devices can have subdevices like ports or PDUs, which in turn can be connected to other devices like Switches. This goes as deep as you want it. 
 
 ![Device view](https://i.imgur.com/aBPjWe8.png)
 
