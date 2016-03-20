@@ -17,3 +17,7 @@ Racks are just another device but are visually represented as HTML tables. Rack 
 Blade chassis not supported as of writing. 
 
 ![Rack view](https://i.imgur.com/rvvgrIh.png)
+
+Network trees are created automatically when adding IP-addresses to devices. They can also be grouped by subnet using CIDR suffixes. As an aside; siptrack was created by the same author as [sipcalc](http://www.routemeister.net/projects/sipcalc/).
+
+![](https://i.imgur.com/bQkWm0L.png)
