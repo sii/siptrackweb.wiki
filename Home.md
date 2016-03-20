@@ -12,7 +12,7 @@ Siptrack is made up of three components, listed here in order of installation.
 
 ## Siptrackd
 
-[Siptrackd API server](https://github.com/sii/siptrackd) is used by stconnect and the web interface. 
+[Siptrackd API server](https://github.com/sii/siptrackd) is used by stconnect and the web interface. Built around twisted and twisted.web.xmlrpc.
 
 ## Siptrackweb
 
