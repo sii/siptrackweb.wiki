@@ -1,0 +1,94 @@
+# Installing a personal dev environment
+
+This is a much shorter document, [than this](./Installing-siptrackweb-in-virtualenv), showing how to quickly get siptrack up and running in a small personal environment for testing or development.
+
+## Install dependencies with yum
+
+    $ sudo yum install openssl-devel gcc libffi-devel openldap-devel mariadb-devel python-virtualenv git
+
+## Create virtualenv
+
+    $ mkdir venv
+    $ virtualenv venv/siptrack
+    $ . venv/siptrack/bin/activate
+
+## Clone repos
+
+    $ git clone https://github.com/sii/siptrack
+    $ git clone https://github.com/sii/siptrackd
+    $ git clone https://github.com/sii/siptrackweb
+
+## Install siptrack client lib
+
+    $ cd siptrack
+    $ python setup.py install
+    $ cd ..
+
+## Install and run siptrackd API server
+
+    $ cd siptrackd
+    $ pip install -r requirements.txt
+    $ python setup.py install
+
+### Run siptrackd
+
+First you can test it in the foreground like this. 
+
+    $ ./siptrackd -l - -b stsqlite -s storage.cfg --searcher=whoosh --searcher-args=/tmp/whoosh-index
+
+Then run it as a daemon like this. 
+
+    $ ./siptrackd -l siptrackd.log -d -b stsqlite -s storage.cfg --searcher=whoosh --searcher-args=/tmp/whoosh-index
+    $ cd ..
+
+## Install and run siptrackweb
+
+    $ cd siptrackweb
+    $ pip install -r requirements.txt
+    $ python setup.py install
+    $ django-admin startproject stweb
+    $ cd stweb
+
+Edit the following in the file stweb/settings.py.
+
+    SIPTRACK_SERVER = 'localhost'
+    SIPTRACK_USE_SSL = False
+    ADMINS = (
+        'myadmin@domain.tld'
+    )
+    DATABASE_ENGINE = 'sqlite3'
+    DATABASE_NAME = 'siptrackweb'
+    TIME_ZONE = 'Europe/Copenhagen'
+    
+    # Application definition
+    
+    INSTALLED_APPS = (
+        'django.contrib.admin',
+        'django.contrib.auth',
+        'django.contrib.contenttypes',
+        'django.contrib.sessions',
+        'django.contrib.messages',
+        'django.contrib.staticfiles',
+        'siptrackweb',
+    )
+
+Also remove the line about CSRF middleware from MIDDLEWARE_CLASSES. 
+
+    MIDDLEWARE_CLASSES = (
+    ...
+        #'django.middleware.csrf.CsrfViewMiddleware',
+    ...
+    )
+
+Then edit stweb/urls.py and add the following lines. 
+
+    from django.conf.urls import url, include
+
+    urlpatterns = patterns('',
+        url(r'^admin/', include(admin.site.urls)),
+        url(r'', include('siptrackweb.urls')),
+    )
+
+Now create the database. 
+
+    $ python manage.py migrate
