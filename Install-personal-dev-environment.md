@@ -89,6 +89,9 @@ Then edit stweb/urls.py and add the following lines.
         url(r'', include('siptrackweb.urls')),
     )
 
-Now create the database. 
+Now create the database, and run the dev-server.
 
     $ python manage.py migrate
+    $ python manage.py runserver
+
+Now go to http://localhost:8000/ and login as user admin, password admin.
