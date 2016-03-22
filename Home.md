@@ -17,3 +17,7 @@ Siptrack is made up of three components, listed here in order of installation.
 ## Siptrackweb
 
 [Siptrackweb interface](https://github.com/sii/siptrackweb) is the standard graphical interface for Siptrackd, written using Django and Bootstrap. 
+
+# Want to try it out?
+
+See [this document](https://github.com/sii/siptrackweb/wiki/Install-personal-dev-environment).
