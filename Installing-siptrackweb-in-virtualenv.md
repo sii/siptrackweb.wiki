@@ -215,13 +215,13 @@ Here is a sample nginx configuration.
       }
     }
 
-Restart nginx and browse to the domain you configured for siptrack, login with the user you set as superuser earlier. 
+Restart nginx and browse to the domain you configured for siptrack, login with admin:admin.
 
 ### SELinux
 
 Enable httpd service to connect to the backend. 
 
-    sudo setsebool -P httpd_can_network_connect=on
+    $ sudo setsebool -P httpd_can_network_connect=on
 
 ### Reinstall
 
