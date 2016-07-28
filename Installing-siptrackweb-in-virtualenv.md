@@ -73,7 +73,7 @@ Here is an example systemd unit for siptrackd, change paths to correspond with y
     User=siptrack
     Group=virtualenv
     EnvironmentFile=/etc/sysconfig/siptrackd
-    ExecStart=/bin/bash -c "source $VENVDIR/bin/activate; $VENVDIR/bin/siptrackd --debug-logging -l - -b stsqlite -s /tmp/st.db --searcher=whoosh --searcher-args=/tmp/st-whoosh"
+    ExecStart=/bin/bash -c "source $SIPTRACKD_VENVDIR/bin/activate; $SIPTRACKD_VENVDIR/bin/siptrackd $SIPTRACKD_ARGS"
     SyslogIdentifier=siptrackd
     
     [Install]
@@ -81,13 +81,19 @@ Here is an example systemd unit for siptrackd, change paths to correspond with y
 
 Make sure to also create the EnvironmentFile /etc/sysconfig/siptrackd with the virtualenv path. 
 
-    VENVDIR=/var/venv/siptrack
+    SIPTRACKD_VENVDIR=/var/opt/venv/siptrack
+    SIPTRACKD_ARGS=-l - -b stsqlite -s /etc/siptrackd_storage.cfg --searcher=whoosh --searcher-args=/tmp/st-whoosh
+    PYTHONPATH=/var/opt/siptrack/siptrackd
+
+Also copy the sample storage configuration from /var/opt/siptrack/siptrackd/storage.cfg into /etc as shown in SIPTRACKD_ARGS above. Make sure its permissions aren't readable by world. 
 
 Enable and start in systemd. 
 
     sudo systemctl daemon-reload
     sudo systemctl enable siptrackd
     sudo systemctl start siptrackd
+
+Follow logs with ``journalctl -flau siptrackd``.
 
 ## Configure siptrackweb
 
