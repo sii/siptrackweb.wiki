@@ -1,6 +1,8 @@
 # Installing a personal dev environment
 
-This is a much shorter document, [than this](./Installing-siptrackweb-in-virtualenv), showing how to quickly get siptrack up and running in a small personal environment for testing or development.
+Here is a much shorter document, [than this](./Installing-siptrackweb-in-virtualenv), showing how to quickly get siptrack up and running in a small personal environment for testing or development.
+
+This guide was last tested on CentOS 7 with Python 2.7.5. 
 
 ## Install dependencies with yum
 
