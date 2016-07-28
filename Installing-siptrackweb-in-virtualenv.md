@@ -119,12 +119,15 @@ Also remove the line about CSRF middleware from MIDDLEWARE_CLASSES.
     ...
     )
 
-Then edit urls.py in the same directory and add the following line. 
+Then edit urls.py in the same directory so it contains the following. 
 
-    urlpatterns = patterns('',
-        url(r'^admin/', include(admin.site.urls)),
+    from django.conf.urls import url, include
+    from django.contrib import admin
+    
+    urlpatterns = [
+        url(r'^admin/', admin.site.urls),
         url(r'', include('siptrackweb.urls')),
-    )
+    ]
 
 Now generate the database and an admin user. 
 
