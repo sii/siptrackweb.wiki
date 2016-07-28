@@ -1,6 +1,6 @@
 # How to install siptrackd in virtualenv
 
-This guide is confirmed on Fedora 22 and CentOS 7. There's [a new shorter guide here](./Install-personal-dev-environment).
+This guide is confirmed on Fedora 22 and CentOS 7. There's [a new shorter guide for a personal dev environment here](./Install-personal-dev-environment).
 
 It is assumed you have a user called siptrack, and a group called virtualenv. 
 
