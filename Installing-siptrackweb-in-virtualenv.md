@@ -89,21 +89,22 @@ Also copy the sample storage configuration from /var/opt/siptrack/siptrackd/stor
 
 Enable and start in systemd. 
 
-    sudo systemctl daemon-reload
-    sudo systemctl enable siptrackd
-    sudo systemctl start siptrackd
+    $ sudo systemctl daemon-reload
+    $ sudo systemctl enable siptrackd
+    $ sudo systemctl start siptrackd
 
 Follow logs with ``journalctl -flau siptrackd``.
 
 ## Configure siptrackweb
 
-    sudo mkdir /var/www/siptrackweb
-    sudo chown -R siptrack:siptrack /var/www/siptrackweb
-    sudo chmod -R 0775 /var/www/siptrackweb
-    cd /var/www/siptrackweb
-    django-admin startproject stweb
+    $ sudo mkdir /var/www/siptrackweb
+    $ sudo chown -R siptrack:virtualenv /var/www/siptrackweb
+    $ sudo chmod -R 2775 /var/www/siptrackweb
+    $ cd /var/www/siptrackweb
+    $ django-admin startproject stweb
+    $ cd stweb
 
-Open the file /var/www/siptrackweb/stweb/stweb/settings.py and edit the following values. 
+Open the file stweb/settings.py and edit the following values. 
 
     SIPTRACK_SERVER = 'localhost'
     SIPTRACK_USE_SSL = False
@@ -134,7 +135,7 @@ Also remove the line about CSRF middleware from MIDDLEWARE_CLASSES.
     ...
     )
 
-Then edit urls.py in the same directory so it contains the following. 
+Then edit stweb/urls.py so it contains the following. 
 
     from django.conf.urls import url, include
     from django.contrib import admin
@@ -146,11 +147,7 @@ Then edit urls.py in the same directory so it contains the following.
 
 Now generate the database and an admin user. 
 
-    cd /var/www/siptrackweb/stweb
-    python manage.py migrate
-    sudo chown -R siptrack:siptrack /var/www/siptrackweb
-
-You might have to reset permissions after that. 
+    $ python manage.py migrate
 
 ## Install supervisord and configure gunicorn
 
