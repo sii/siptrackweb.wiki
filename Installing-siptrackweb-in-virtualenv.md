@@ -162,10 +162,10 @@ Enable and start supervisor service on CentOS.
 
 ## Configure gunicorn in supervisor
 
-Create the file ``/etc/supervisor.d/gunicorn.ini`` on CentOS. File path might differ on Debian-based systems. 
+Create the file ``/etc/supervisor.d/siptrackweb.ini`` on CentOS. File path might differ on Debian-based systems. 
 
     [program:siptrackweb]
-    command=/var/opt/venv/siptrack/bin/gunicorn stweb.wsgi --workers 3 --log-level DEBUG --bind :8080
+    command=/var/opt/venv/siptrack/bin/gunicorn stweb.wsgi --workers 3 --log-level DEBUG --bind localhost:8080
     directory=/var/www/siptrackweb/stweb
     pythonpath=/var/opt/venv/siptrack/lib/python2.7/site-packages
     user=siptrack
@@ -179,15 +179,15 @@ Create the file ``/etc/supervisor.d/gunicorn.ini`` on CentOS. File path might di
     stopsignal=QUIT
     environment=PATH=/var/opt/venv/siptrack/bin
 
-Start gunicorn. 
+Start siptrackweb. 
 
-    $ sudo supervisorctl start gunicorn
+    $ sudo supervisorctl start siptrackweb
 
 ## Configure nginx
 
 Copy static files into /var/www.
 
-    $ sudo cp -r /var/venv/siptrack/lib/python2.7/site-packages/siptrackweb/static /var/www/siptrackweb/
+    $ sudo cp -r /var/opt/venv/siptrack/lib/python2.7/site-packages/siptrackweb/static /var/www/siptrackweb/
 
 Here is a sample nginx configuration. 
 
@@ -227,8 +227,9 @@ Enable httpd service to connect to the backend.
 
 Note on reinstalling, if you get weird permission errors that you can't explain it might be good to just start over. Shutdown all services and delete all dirs. 
 
-    sudo systemctl stop nginx && sudo systemctl stop supervisord && sudo systemctl stop siptrackd
-    sudo rm -rf siptrackweb siptrackd /var/www/siptrackweb /var/venv
+    $ cd /var/opt/siptrack
+    $ sudo systemctl stop nginx && sudo systemctl stop supervisord && sudo systemctl stop siptrackd
+    $ sudo rm -rf siptrackweb siptrackd /var/www/siptrackweb /var/opt/venv
 
 And do the guide over again but skipping the user and group creation. 
 
