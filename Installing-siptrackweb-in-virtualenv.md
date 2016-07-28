@@ -151,43 +151,43 @@ Now generate the database and an admin user.
 
 ## Install supervisord and configure gunicorn
 
-Install supervisord using OS packages. 
+Install supervisord on CentOS. 
 
-    sudo yum install supervisor
+    $ sudo yum install supervisor
 
-Enable and start supervisor service in OS. 
+Enable and start supervisor service on CentOS. 
 
-    sudo systemctl enable supervisord
-    sudo systemctl start supervisord
+    $ sudo systemctl enable supervisord
+    $ sudo systemctl start supervisord
 
 ## Configure gunicorn in supervisor
 
-Create the file ``/etc/supervisor.d/gunicorn.ini``. 
+Create the file ``/etc/supervisor.d/gunicorn.ini`` on CentOS. File path might differ on Debian-based systems. 
 
-    [program:gunicorn]
-    command=/var/venv/siptrack/bin/gunicorn stweb.wsgi --workers 3 --log-level DEBUG --bind :8080
+    [program:siptrackweb]
+    command=/var/opt/venv/siptrack/bin/gunicorn stweb.wsgi --workers 3 --log-level DEBUG --bind :8080
     directory=/var/www/siptrackweb/stweb
-    pythonpath=/var/venv/siptrack/lib/python2.7/site-packages
+    pythonpath=/var/opt/venv/siptrack/lib/python2.7/site-packages
     user=siptrack
     group=virtualenv
     umask=002
     autostart=true
     autorestart=true
-    stdout_logfile=/var/log/gunicorn.log
+    stdout_logfile=/var/log/gunicorn_siptrackweb.log
     loglevel=debug
     redirect_stderr=true
     stopsignal=QUIT
-    environment=PATH=/var/venv/siptrack/bin
+    environment=PATH=/var/opt/venv/siptrack/bin
 
 Start gunicorn. 
 
-    sudo supervisorctl start gunicorn
+    $ sudo supervisorctl start gunicorn
 
 ## Configure nginx
 
 Copy static files into /var/www.
 
-    sudo cp -r /var/venv/siptrack/lib/python2.7/site-packages/siptrackweb/static /var/www/siptrackweb/
+    $ sudo cp -r /var/venv/siptrack/lib/python2.7/site-packages/siptrackweb/static /var/www/siptrackweb/
 
 Here is a sample nginx configuration. 
 
@@ -231,3 +231,7 @@ Note on reinstalling, if you get weird permission errors that you can't explain 
     sudo rm -rf siptrackweb siptrackd /var/www/siptrackweb /var/venv
 
 And do the guide over again but skipping the user and group creation. 
+
+### Whoosh locking Exception
+
+This might happen at startup of Siptrackd but just restart the service and it should be resolved. 
