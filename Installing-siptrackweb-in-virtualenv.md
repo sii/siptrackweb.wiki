@@ -132,7 +132,7 @@ Then edit urls.py in the same directory so it contains the following.
 Now generate the database and an admin user. 
 
     cd /var/www/siptrackweb/stweb
-    python manage.py syncdb
+    python manage.py migrate
     sudo chown -R siptrack:siptrack /var/www/siptrackweb
 
 You might have to reset permissions after that. 
