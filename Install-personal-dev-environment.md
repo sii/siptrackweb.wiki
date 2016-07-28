@@ -80,14 +80,15 @@ Also remove the line about CSRF middleware from MIDDLEWARE_CLASSES.
     ...
     )
 
-Then edit stweb/urls.py and add the following lines. 
+Then edit stweb/urls.py so it contains the following. 
 
     from django.conf.urls import url, include
-
-    urlpatterns = patterns('',
-        url(r'^admin/', include(admin.site.urls)),
+    from django.contrib import admin
+    
+    urlpatterns = [
+        url(r'^admin/', admin.site.urls),
         url(r'', include('siptrackweb.urls')),
-    )
+    ]
 
 Now create the database, and run the dev-server.
 
