@@ -202,7 +202,7 @@ Here is a sample nginx configuration.
         proxy_redirect off;
     
         location /static/ {
-          alias /var/www/siptrackweb/static;
+          alias /var/www/siptrackweb/static/;
         }
 
         # if using ssl set this
