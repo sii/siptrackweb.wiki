@@ -1,54 +1,63 @@
 # How to install siptrackd in virtualenv
 
-This guide is confirmed on Fedora 22 and CentOS 7. There's [a new shorter guide for a personal dev environment here](./Install-personal-dev-environment).
+This how you setup your own self-hosted version of Siptrack.
+
+This guide is last tested on Fedora 23 and CentOS 7. [Here is a shorter guide for a personal dev environment](./Install-personal-dev-environment).
 
 It is assumed you have a user called siptrack, and a group called virtualenv. 
 
-    sudo groupadd virtualenv
-    sudo useradd -r -G virtualenv siptrack
+    $ sudo groupadd virtualenv
+    $ sudo useradd -r -G virtualenv siptrack
 
 ## Prepare system
 
 This differs on Debian, here are RHEL-based distros commands. 
 
-    sudo yum install openssl-devel gcc libffi-devel
+    $ sudo yum install openssl-devel gcc libffi-devel
 
 ## Setup virtualenv
 
-    sudo mkdir -p /var/venv
-    sudo chgrp -R virtualenv /var/venv
-    sudo chmod -R 2775 /var/venv
+    $ sudo mkdir -p /var/opt/venv
+    $ sudo chgrp -R virtualenv /var/opt/venv
+    $ sudo chmod -R 2775 /var/opt/venv
 
 Join yourself to virtualenv and siptrack group for ease of administration. Then you can even create the virtualenv without sudo. 
 
-    virtualenv /var/venv/siptrack
+    $ virtualenv /var/opt/venv/siptrack
 
 Enter virtualenv for the rest of the installation. 
 
-    . /var/venv/siptrack/bin/activate
+    $ . /var/opt/venv/siptrack/bin/activate
 
 Install dependencies in virtualenv.
 
-    pip install textile Twisted pyOpenSSL python-ldap Django gunicorn Whoosh pycrypto
+    $ pip install textile Twisted pyOpenSSL python-ldap Django gunicorn Whoosh pycrypto
 
 ## Install siptrackd and siptrackweb
 
 Clone git repos.
 
-    git clone https://github.com/sii/siptrackd.git # Background API daemon
-    git clone https://github.com/sii/siptrackweb.git # Web GUI
-    git clone https://github.com/sii/siptrack.git # Client tools and library
+    $ sudo mkdir /var/opt/siptrack
+    $ sudo chgrp -R virtualenv /var/opt/siptrack
+    $ sudo chmod -R 2775 /var/opt/siptrack
+    $ cd /var/opt/siptrack
+    $ git clone https://github.com/sii/siptrackd.git # Background API daemon
+    $ git clone https://github.com/sii/siptrackweb.git # Web GUI
+    $ git clone https://github.com/sii/siptrack.git # Client tools and library
 
 Enter the cloned git repository and install. 
 
-    cd siptrackd
-    python setup.py install
+    $ cd siptrack
+    $ python setup.py install
+    $ cd ..
 
-    cd siptrackweb
-    python setup.py install
+    $ cd siptrackd
+    $ python setup.py install
+    $ cd ..
 
-    cd siptrack
-    python setup.py install
+    $ cd siptrackweb
+    $ python setup.py install
+    $ cd ..
 
 ## Configure siptrackd
 
