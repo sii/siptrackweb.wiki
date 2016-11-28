@@ -1,0 +1,18 @@
+A guide to contributing to Siptrack.
+
+# First steps
+
+1. Read [Wiki front page](./) about what Siptrack is
+2. Read [how to setup personal dev environment](./Install-personal-dev-environment)
+3. Setup your own personal dev environment
+4. Test your local Siptrack install
+5. Device which part of Siptrack to work on (client lib, api service or web interface)
+
+# Typical workflow
+
+1. Clone repo on Github
+2. Create a new branch for your changes in your clone
+3. Make your changes in your branch
+4. Test your changes locally as good as possible
+5. Create a PR for your fork and submit it to the parent repo
+6. Explain in the PR what your goal with the change was and how you've tested it
