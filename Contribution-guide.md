@@ -1,4 +1,4 @@
-A guide to contributing to Siptrack.
+A guide for contributions to Siptrack.
 
 # First steps
 
