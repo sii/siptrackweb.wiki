@@ -6,7 +6,7 @@ A guide for contributions to Siptrack.
 2. Read [how to setup personal dev environment](./Install-personal-dev-environment)
 3. Setup your own personal dev environment
 4. Test your local Siptrack install
-5. Decide which part of Siptrack to work on (client lib, api service or web interface)
+5. Decide which part of Siptrack to work on ([client lib](https://github.com/sii/siptrack), [api service](https://github.com/sii/siptrackd) or [web interface](https://github.com/sii/siptrackweb))
 
 # Typical workflow
 
