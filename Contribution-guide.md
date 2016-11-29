@@ -10,9 +10,10 @@ A guide for contributions to Siptrack.
 
 # Typical workflow
 
-1. Clone repo on Github
-2. Create a new branch for your changes in your clone
-3. Make your changes in your branch
-4. Test your changes locally as good as possible
-5. Create a PR for your fork and submit it to the parent repo
+1. [Fork repo](https://help.github.com/articles/fork-a-repo/) on Github
+2. Create a new branch for your changes in your fork
+3. Clone your local fork to your system
+4. Make your changes in your local branch
+5. Test your changes locally as good as possible
+6. Create a PR for your fork and submit it to the parent repo
 6. Explain in the PR what your goal with the change was and how you've tested it
