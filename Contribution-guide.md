@@ -14,6 +14,6 @@ A guide for contributions to Siptrack.
 2. Create a new branch for your changes in your fork
 3. Clone your local fork to your system
 4. Make your changes in your local branch
-5. Test your changes locally as good as possible
+5. Test your changes locally as well as possible
 6. Create a PR for your fork and submit it to the parent repo
 6. Explain in the PR what your goal with the change was and how you've tested it
