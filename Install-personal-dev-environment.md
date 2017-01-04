@@ -43,6 +43,18 @@ Then run it as a daemon like this.
     $ ./siptrackd -l siptrackd.log -d -b stsqlite -s storage.cfg --searcher=whoosh --searcher-args=/tmp/whoosh-index
     $ cd ..
 
+Example of storage.cfg:
+
+    [mysql]
+    hostname=local.db.server
+    username=siptrack
+    password=secret password.
+    dbname=siptrack_test
+    
+    [sqlite]
+    filename=./st.sqlite3
+
+
 ## Install and run siptrackweb
 
     $ cd siptrackweb
