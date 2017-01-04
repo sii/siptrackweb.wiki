@@ -36,12 +36,13 @@ This guide was last tested on CentOS 7 with Python 2.7.5.
 
 First you can test it in the foreground like this. 
 
-    $ ./siptrackd -l - -b stsqlite -s storage.cfg --searcher=whoosh --searcher-args=/tmp/whoosh-index
+    $ ./siptrackd -l - -b stsqlite -s storage.cfg --searcher=whoosh \
+        --searcher-args=/tmp/whoosh-index
 
 Then run it as a daemon like this. 
 
-    $ ./siptrackd -l siptrackd.log -d -b stsqlite -s storage.cfg --searcher=whoosh --searcher-args=/tmp/whoosh-index
-    $ cd ..
+    $ ./siptrackd -l siptrackd.log -d -b stsqlite -s storage.cfg \
+        --searcher=whoosh --searcher-args=/tmp/whoosh-index
 
 Example of storage.cfg:
 
