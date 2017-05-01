@@ -1,6 +1,6 @@
 ## Install
 
-
+[This document](https://github.com/sii/siptrackweb/wiki/Install-personal-dev-environment#install-dependencies-with-yum) is still the best description of quickly installing Siptrack in virtualenv.
 
 ## Run
 
