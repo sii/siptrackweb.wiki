@@ -24,5 +24,5 @@ See [this document](https://github.com/sii/siptrackweb/wiki/Screenshots) for som
 
 # Want to try it out?
 
- * [Quick start](https://github.com/sii/siptrackweb/wiki/Quickstart)
+ * [Quickstart](https://github.com/sii/siptrackweb/wiki/Quickstart)
  * [Installing personal dev environment](https://github.com/sii/siptrackweb/wiki/Install-personal-dev-environment)
