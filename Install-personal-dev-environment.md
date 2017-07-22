@@ -69,7 +69,7 @@ Copy storage.cfg to storage_dev.cfg and add your DB info to it like this.
 
 Run siptrackd like this from the siptrackd directory.
 
-    $ ./siptrackd -l - -b stmysql -s storage_local.cfg --searcher=whoosh \
+    $ ./siptrackd -l - -b stmysql -s storage_dev.cfg --searcher=whoosh \
         --searcher-args=/tmp/whoosh-index
 
 ## Install and run siptrackweb
