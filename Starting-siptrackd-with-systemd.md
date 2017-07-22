@@ -13,6 +13,10 @@ Here is the service unit I'm using in production.
     SyslogIdentifier=siptrackd
     ExecStart=/var/opt/siptrack/venv/bin/python siptrackd --debug-logging -l - -b stmysql -s /etc/siptrackd_storage.cfg --searcher=whoosh --searcher-args=/var/opt/siptrack/siptrackd/st-whoosh --ssl-private-key=/etc/ssl/my.domain.key --ssl-certificate=/etc/ssl/certs/my.domain.pem
     WorkingDirectory=/var/opt/siptrack/siptrackd
+    
+    [Install]
+    WantedBy=multi-user.target
+
 
 A few notes.
 
