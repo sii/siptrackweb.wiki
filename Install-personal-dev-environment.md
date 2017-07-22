@@ -55,6 +55,21 @@ Example of storage.cfg:
     [sqlite]
     filename=./st.sqlite3
 
+#### Run siptrackd with MySQL
+
+Assuming you have a sql server on localhost, a user named **siptrack** with access to a database called **siptrack_dev**.
+
+Copy storage.cfg to storage_dev.cfg and add your DB info to it like this.
+
+    [mysql]
+    hostname=localhost
+    username=siptrack
+    password=secret password.
+    dbname=siptrack_dev
+
+Run siptrackd like this from the siptrackd directory.
+
+    $ ./siptrackd -l - -b stmysql -s storage_local.cfg --searcher=whoosh --searcher-args=/tmp/whoosh-index
 
 ## Install and run siptrackweb
 
