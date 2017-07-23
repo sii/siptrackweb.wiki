@@ -1,3 +1,9 @@
+> If you find this guide unmaintained then check out the ansible roles [siptrack-backend](https://gitlab.com/stemid/siptrack-backend) and [siptrack-frontend](https://gitlab.com/stemid/siptrack-frontend). 
+
+
+***
+
+
 # How to install siptrackd in virtualenv
 
 This how you setup your own self-hosted version of Siptrack.
