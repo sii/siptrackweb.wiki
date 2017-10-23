@@ -19,7 +19,7 @@ It is assumed you have a user called siptrack, and a group called virtualenv.
 
 This differs on Debian, here are RHEL-based distros commands. 
 
-    $ sudo yum install openssl-devel gcc libffi-devel
+    $ sudo yum install openssl-devel gcc libffi-devel mariadb mariadb-devel
 
 ## Setup virtualenv
 
