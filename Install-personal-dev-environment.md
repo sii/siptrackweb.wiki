@@ -6,7 +6,7 @@ This guide was last tested on CentOS 7 with Python 2.7.5.
 
 ## Install dependencies with yum
 
-    $ sudo yum install openssl-devel gcc libffi-devel openldap-devel mariadb-devel python-virtualenv git
+    $ sudo yum install openssl-devel gcc libffi-devel openldap-devel mariadb-devel python-virtualenv git pwgen
 
 ## Create virtualenv
 
